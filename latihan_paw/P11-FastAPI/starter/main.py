@@ -3,6 +3,15 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="API KRS")
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 DATA: list[dict] = [
     {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
     {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
